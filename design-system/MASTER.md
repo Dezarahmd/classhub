@@ -1,10 +1,10 @@
 # ClassHub — Master Design System
 
-**Version:** 1.4.0
+**Version:** 1.5.0
 **Design Direction:** Academic Monochrome  
 **Visual Style:** Minimalism & Swiss Style  
 **Product Type:** Academic Management Dashboard  
-**Status:** Approved Design Direction — Implementation Pending
+**Status:** Implemented within Phase 2 scope — Known Limitations; final merge pending
 
 ---
 
@@ -67,9 +67,7 @@ This document defines the approved target color system.
 
 The source of truth for currently implemented color tokens remains `src/index.css`.
 
-The existing Modern Orange implementation must be migrated through a separate approved feature branch.
-
-Until migration is completed, the approved target palette and implemented palette may differ.
+The Modern Orange palette has been migrated to Academic Monochrome on the Phase 2 branch. The last token audit matched all 34 approved color tokens; no token changes are introduced by v1.5.0.
 
 ### 3.1 Brand Colors
 
@@ -141,7 +139,7 @@ Use descriptive labels and appropriate icons when necessary.
 
 Deadline urgency and assignment progress are distinct concepts. An approaching deadline does not automatically change a student's progress status.
 
-The existing Dashboard Summary and Tasks Page do not yet fully follow this mapping.
+TasksPage uses neutral, info, and success badges for the three progress states. Dashboard Summary uses semantic colors but its metrics and upcoming deadlines remain static. Dynamic deadline urgency and overdue behavior remain Phase 4 work.
 
 ### 3.6 Color Usage Rules
 
@@ -206,6 +204,8 @@ Typography should provide the primary visual hierarchy within the monochromatic 
 | Caption | 12px | 400 | text-xs |
 | Status badge | 12px | 500–600 | text-xs |
 
+Implementation note: Dashboard Summary section headings currently use `text-lg font-semibold` rather than the approved bold section-heading weight. Retain the approved scale; reconcile the difference in future component work.
+
 ### Typography Rules
 
 - Maintain a clear heading hierarchy.
@@ -259,6 +259,8 @@ The existing radius system is intentionally preserved instead of adopting the sh
 | shadow-md | Elevated interactive component state |
 | shadow-lg | Authentication card baseline |
 | shadow-xl | Modal dialog |
+
+Implementation note: the migrated Login card uses `shadow-sm`; the approved authentication baseline above is unchanged pending a future reconciliation decision.
 
 Prefer clean borders and subtle elevation.
 
@@ -336,7 +338,7 @@ Use appropriate active navigation semantics, including `aria-current` where appl
 
 Preserve role-based navigation and permission checks.
 
-Mobile navigation is a planned improvement and is not yet implemented.
+Mobile navigation is not yet implemented. At 375px the current shell clips or hides main content; remediation is a high-priority Phase 3 task (R-006).
 
 ### 9.3 Page Structure
 
@@ -394,7 +396,7 @@ Responsive grid:
 - From 640px: two columns.
 - From 1280px: four columns.
 
-Dashboard metrics currently use static data and must not be treated as live assignment statistics.
+Dashboard metrics and upcoming deadlines currently use static data and must not be treated as live assignment statistics. Dashboard action buttons are not yet connected to their intended functionality. Phase 4 will address these limitations.
 
 ### 10.2 Task Cards
 
@@ -413,6 +415,8 @@ Responsive grid:
 
 - Below 768px: one column.
 - From 768px: two columns.
+
+Task edit/delete controls now use `max-lg:min-h-11 max-lg:min-w-11` to target 44 × 44 CSS px below 1024px while retaining 16px icons and the existing desktop size. Tablet and desktop checks were reported successful; mobile shell and physical touch testing remain pending.
 
 ### 10.3 Primary Buttons
 
@@ -457,7 +461,7 @@ Use descriptive loading text and prevent duplicate submissions.
 - Consistent padding and border radius.
 - Visible keyboard focus state.
 
-Use secondary buttons for cancellation and supporting actions.
+Use secondary buttons for cancellation and supporting actions. The current task cancellation button uses a surface background, input-border boundary, foreground text, and primary-light hover. This implementation difference does not replace the approved baseline.
 
 ### 10.5 Destructive Buttons
 
@@ -531,7 +535,7 @@ Preserve existing modal behavior:
 - Body scroll locking.
 - Internal vertical scrolling.
 
-Verify keyboard behavior and focus management before approving modal changes.
+Verify keyboard behavior and focus management before approving modal changes. The measured close button is 36 × 36 CSS px and confirmation buttons are 38px high at the tested mobile viewport. Increasing these to the preferred 44px target is deferred to Phase 3 (R-009, R-012).
 
 ### 10.8 Status Badges
 
@@ -545,9 +549,7 @@ Verify keyboard behavior and focus management before approving modal changes.
 
 ### 10.9 Authentication
 
-The existing Login Page uses a legacy blue and gray palette.
-
-Future authentication improvements must align with Academic Monochrome:
+The Login Page has been migrated from the legacy blue and gray palette to Academic Monochrome. Maintain the following approved treatment:
 
 - Neutral application background.
 - White authentication card.
@@ -602,7 +604,7 @@ Place the primary dashboard link before the secondary previous-page button in bo
 - Avoid decorative KPI animations.
 - Provide immediate visual feedback after user actions.
 
-Existing components do not yet consistently implement all these standards.
+Targeted components now use color transitions and reduced-motion utilities. Complete application-wide interaction and motion verification remains pending.
 
 ## 12. Responsive Design
 
@@ -637,7 +639,11 @@ Use a mobile-first approach.
 - Avoid fixed widths that exceed available space.
 - Maintain usable touch targets.
 
-Current mobile layout behavior requires improvement and browser verification.
+### Phase 2 Responsive Audit
+
+The initial browser audit recorded 52 PASS, 4 FAIL, and 3 SKIP across 59 checks. Desktop, laptop, and tablet checks were reported successful; the laptop CSS viewport was near rather than exactly at the target. Mobile shell clipping caused four failures and prevented three checks. Modal and form checks at mobile sizes were isolated by opening the modal before resizing.
+
+R-001 (invalid padding utility) and R-002 (task action target size) were resolved and committed. R-003, R-007, R-008, and R-010 were closed; R-004 remains under monitoring. R-005 (potential grid width issue, not confirmed), R-006 (mobile shell), R-009 (modal close target), R-011 (tablet wrapping), and R-012 (confirmation button sizing) are deferred to Phase 3. Consolidated responsive retesting was skipped by agreement. Physical touch testing remains pending.
 
 ## 13. Accessibility
 
@@ -683,28 +689,28 @@ Target WCAG 2.2 Level AA where applicable.
 - Verify focus indicators against adjacent surfaces.
 - Use distinct focus treatments for light and dark surfaces when necessary.
 
-Accessibility compliance must be verified through testing rather than assumed from source code, design research, or palette selection alone.
+Accessibility compliance must be verified through testing rather than assumed from source code, design research, or palette selection alone. The measured original 32px task actions, 36px modal close, and 38px-high confirmation controls met the 24px minimum size threshold in the tested scenarios, but this alone does not establish WCAG 2.2 AA conformance. The preferred 44px target remains a usability goal.
 
 ## 14. Known Issues and Improvement Backlog
 
-| ID | Improvement | Priority |
-|---|---|---|
-| UI-001 | Mobile sidebar and responsive application shell | High |
-| UI-002 | Replace static dashboard metrics with actual data | High |
-| UI-003 | Standardize assignment status mapping and overdue display | High |
-| UI-004 | Align Login Page with Academic Monochrome | Medium |
-| UI-005 | Standardize buttons and card variants | Medium |
-| UI-006 | Improve keyboard focus and accessibility | Medium |
-| UI-007 | Replace alert-based validation with inline feedback | Medium |
-| UI-008 | Add reduced-motion support | Medium |
-| UI-009 | Replace unnecessary direct palette utilities | Medium |
-| UI-010 | Verify and remove unused legacy CSS | Low |
-| UI-011 | Connect dashboard action buttons to their intended functionality | High |
-| UI-012 | Preserve deadline visibility on mobile | High |
-| UI-013 | Remove duplicate deadline presentation | Medium |
-| UI-014 | Implement or remove the inactive password recovery link | Medium |
-| UI-015 | Migrate Modern Orange tokens to Academic Monochrome | High |
-| UI-016 | Verify color contrast after palette migration | High |
+| ID | Improvement | Priority | Status |
+|---|---|---|---|
+| UI-001 | Mobile sidebar and responsive application shell | High | Deferred — Phase 3 |
+| UI-002 | Replace static dashboard metrics with actual data | High | Deferred — Phase 4 |
+| UI-003 | Standardize assignment status mapping and overdue display | High | Deferred — Phase 4 |
+| UI-004 | Align Login Page with Academic Monochrome | Medium | Resolved — Phase 2 |
+| UI-005 | Standardize buttons and card variants | Medium | Implemented within scope; remaining variants deferred |
+| UI-006 | Improve keyboard focus and accessibility | Medium | Improved — further accessibility testing pending |
+| UI-007 | Replace alert-based validation with inline feedback | Medium | Deferred — unscheduled |
+| UI-008 | Add reduced-motion support | Medium | Implemented in targeted components |
+| UI-009 | Replace unnecessary direct palette utilities | Medium | Resolved within audited scope |
+| UI-010 | Verify and remove unused legacy CSS | Low | Deferred — Phase 5 |
+| UI-011 | Connect dashboard action buttons to their intended functionality | High | Deferred — Phase 4 |
+| UI-012 | Preserve deadline visibility on mobile | High | Isolated checks passed; mobile shell pending Phase 3 |
+| UI-013 | Remove duplicate deadline presentation | Medium | Resolved — Phase 2 |
+| UI-014 | Implement or remove the inactive password recovery link | Medium | Deferred — unscheduled |
+| UI-015 | Migrate Modern Orange tokens to Academic Monochrome | High | Resolved — Phase 2 |
+| UI-016 | Verify color contrast after palette migration | High | Verified within tested scope |
 
 Each improvement must be implemented through a separate approved Git branch.
 
@@ -805,6 +811,26 @@ External recommendations must not automatically replace approved ClassHub design
 - [ ] Changes remain within the approved scope.
 - [ ] Unperformed checks and known limitations documented.
 
+### Phase 2 Audit Record
+
+Baseline: `style/academic-monochrome`, commit `3309562` (before this documentation update). The final audit report was approved; merge to main remains pending.
+
+| Area | Recorded result |
+|---|---|
+| Design tokens | 34/34 matched at last token audit |
+| Color contrast | Selected combinations verified; disabled/loading readability deferred |
+| Accessibility | Targeted keyboard and browser checks passed; full conformance not verified |
+| Responsive layout | Initial 52 PASS / 4 FAIL / 3 SKIP; two remediations completed; known mobile issues remain |
+| Authentication and navigation | 7/7 PASS |
+| Assignment management | 8/8 PASS using class leader account |
+| Role-based permissions | 8/8 PASS for tested frontend controls and access |
+| Functional verification total | 23/23 PASS, developer-reported |
+| Lint and production build | PASS at recorded baseline |
+| Browser console | No unexpected errors reported in tested scenarios |
+| Supabase RLS security | Not directly audited |
+
+Latest recorded build: Vite 8.3.4, 2,228 modules, 229 ms; JavaScript 516.68 kB (149.33 kB gzip), CSS 35.68 kB (7.12 kB gzip). The chunk-size warning remains Phase 5 work. The reusable checklist above is intentionally left unchecked for future tasks.
+
 ## 17. Version History
 
 | Version | Description |
@@ -814,6 +840,7 @@ External recommendations must not automatically replace approved ClassHub design
 | 1.2.0 | Improved input border contrast from #A1A1AA to #71717A for better form accessibility. |
 | 1.3.0 | Updated danger from #DC2626 to #B91C1C to improve normal-text contrast on danger-light. Added danger-hover, on-danger, sidebar-danger, and sidebar-danger-light tokens and standardized destructive button and logout hover colors. Browser verification pending. |
 | 1.4.0 | Documented Indonesian language, skip navigation, sidebar active indicators, login semantics, NotFound focus order, task and form dynamic feedback, and required-field semantics. Targeted browser checks reported successful; assistive technology verification remains pending. |
+| 1.5.0 | Reconciled Phase 2 implementation status, component differences, responsive findings, functional verification, and remaining backlog. No color tokens or approved visual standards changed. Final merge pending. |
 
 ### Research References
 
@@ -833,19 +860,13 @@ These recommendations have been adapted to ClassHub's academic management requir
 
 ### Audit Limitations
 
-This design system is based on a static review of selected source files, UI UX Pro Max research, and approved visual design decisions.
+This design system reflects selected source reviews, UI UX Pro Max research, approved visual decisions, contrast calculations, and developer-reported browser and terminal checks. The Phase 2 visual migration is implemented within its approved scope; supporting placeholder pages are not complete functional features.
 
-Not all application pages have been audited.
+Full screen reader testing, actual empty assignment and subject states, visual required-field indicators, inline validation, inactive password recovery, and disabled/loading readability review remain outstanding. Initial live-region announcements may vary by assistive technology. Full WCAG 2.2 AA conformance has not been verified.
 
-The Academic Monochrome palette has been implemented in the global design tokens and Sidebar. Migration of the remaining components and pages is in progress.
+Mobile shell clipping remains unresolved. Consolidated responsive retesting and physical touch testing were not performed. The role-based checklist verifies frontend access and controls; CRUD execution was tested with the class leader account, not the deputy account. Direct RLS security and cross-class isolation testing remain unverified.
 
-Selected color combinations have been evaluated conceptually and through contrast calculations, but complete accessibility compliance has not been verified.
-
-Targeted keyboard and browser regression checks for accessibility remediation were reported successful by the developer. Static ARIA changes were reviewed. Full screen reader testing, actual empty assignment and subject states, complete responsive and role-based verification, and WCAG 2.2 AA conformance remain unverified. Initial live-region announcements may vary by assistive technology. Visual required-field indicators, inline validation, inactive password recovery, and disabled/loading readability review remain deferred.
-
-Broader implementation-status and backlog reconciliation is reserved for Step 2.9.7.
-
-This document distinguishes existing implementation patterns from approved target standards and planned improvements.
+This document distinguishes existing implementation patterns from approved target standards and planned improvements. Phase 2 closure is recommended with known limitations, subject to documentation verification and final merge. It is not a production-readiness certification.
 
 ---
 
