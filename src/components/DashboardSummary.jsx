@@ -162,7 +162,7 @@ export default function DashboardSummary() {
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center pl- sm:justify-end sm:pl-0">
+              <div className="flex shrink-0 items-center sm:justify-end sm:pl-0">
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-medium ${task.statusColor}`}
                 >
