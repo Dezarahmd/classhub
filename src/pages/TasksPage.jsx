@@ -27,7 +27,7 @@ const dangerButtonClass =
   `${buttonBaseClass} bg-danger text-on-danger enabled:hover:bg-danger-hover`;
 
 const iconButtonClass =
-  "inline-flex cursor-pointer items-center justify-center rounded-lg p-2 text-muted transition-colors duration-200 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+  "inline-flex cursor-pointer items-center justify-center rounded-lg p-2 max-lg:min-h-11 max-lg:min-w-11 text-muted transition-colors duration-200 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
 export default function TasksPage() {
   const membership = useMembership();
