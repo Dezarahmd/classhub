@@ -1,3 +1,4 @@
+
 import {
   ClipboardList,
   Clock3,
@@ -20,7 +21,7 @@ const summaryItems = [
     value: 5,
     description: "Tugas belum selesai",
     icon: Clock3,
-    color: "bg-warning-light text-warning",
+    color: "bg-info-light text-info",
   },
   {
     title: "Tugas Selesai",
@@ -68,7 +69,10 @@ export default function DashboardSummary() {
       {/* Ringkasan tugas */}
       <section>
         <div className="mb-4">
-          <h3 className="text-lg font-bold text-foreground">Ringkasan Tugas</h3>
+          <h2 className="text-lg font-semibold text-foreground">
+            Ringkasan Tugas
+          </h2>
+
           <p className="mt-1 text-sm text-muted">
             Gambaran umum progres tugas kelasmu.
           </p>
@@ -81,25 +85,29 @@ export default function DashboardSummary() {
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-border bg-surface p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                className="min-w-0 rounded-2xl border border-border bg-surface p-5 shadow-sm"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${item.color}`}
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${item.color}`}
                   >
-                    <Icon size={21} />
+                    <Icon size={21} aria-hidden="true" />
                   </div>
-                  <span className="text-2xl font-bold text-slate-900">
+
+                  <span className="text-2xl font-bold tabular-nums text-foreground">
                     {item.value}
                   </span>
                 </div>
 
-                <h4 className="mt-4 font-semibold text-slate-800">
-                  {item.title}
-                </h4>
-                <p className="mt-1 text-sm text-slate-500">
-                  {item.description}
-                </p>
+                <div className="mt-4">
+                  <h3 className="text-sm font-semibold text-foreground">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-1 text-xs text-muted">
+                    {item.description}
+                  </p>
+                </div>
               </div>
             );
           })}
@@ -108,11 +116,12 @@ export default function DashboardSummary() {
 
       {/* Deadline terdekat */}
       <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6">
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <div>
-            <h3 className="text-lg font-bold text-foreground">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-lg font-semibold text-foreground">
               Deadline Terdekat
-            </h3>
+            </h2>
+
             <p className="mt-1 text-sm text-muted">
               Jangan sampai ada tugas yang terlewat.
             </p>
@@ -120,10 +129,10 @@ export default function DashboardSummary() {
 
           <button
             type="button"
-            className="flex shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold text-primary-hover transition-colors hover:text-foreground"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm font-medium text-accent transition-colors duration-200 motion-reduce:transition-none hover:bg-accent-light hover:text-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             Lihat semua
-            <ArrowRight size={16} />
+            <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
 
@@ -133,29 +142,29 @@ export default function DashboardSummary() {
               key={task.title}
               className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
             >
-              <div className="flex items-start gap-3">
+              <div className="flex min-w-0 items-start gap-3">
                 <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary">
-                  <CalendarDays size={19} />
+                  <CalendarDays size={19} aria-hidden="true" />
                 </div>
 
-                <div>
-                  <h4 className="font-semibold text-foreground">
+                <div className="min-w-0">
+                  <h3 className="wrap-break-word font-semibold text-foreground">
                     {task.title}
-                  </h4>
-                  <p className="mt-1 text-sm text-muted">{task.subject}</p>
-                  <span className="hidden text-sm text-muted sm:block">
+                  </h3>
+
+                  <p className="mt-1 text-sm text-muted">
+                    {task.subject}
+                  </p>
+
+                  <p className="mt-1 text-xs text-muted">
                     Deadline: {task.deadline}
-                  </span>
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 sm:justify-end">
-                <span className="hidden text-sm text-slate-500 sm:block">
-                  {task.deadline}
-                </span>
-
+              <div className="flex shrink-0 items-center sm:justify-end sm:pl-0">
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${task.statusColor}`}
+                  className={`rounded-full px-3 py-1 text-xs font-medium ${task.statusColor}`}
                 >
                   {task.status}
                 </span>
